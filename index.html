@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Cosmic Love Portal ✨❤️</title>
+<style>
+body {
+  margin:0;
+  padding:0;
+  background:black;
+  color:white;
+  font-family:'Segoe UI',sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+h1 {margin-top:40px;text-shadow:0 0 15px #fff;}
+
+img {width:220px;height:220px;border-radius:50%;border:5px solid white;box-shadow:0 0 25px #fff;object-fit:cover;}
+
+button {padding:15px 30px;font-size:18px;border-radius:25px;border:none;margin:10px;cursor:pointer;transition:transform 0.3s;}
+button:hover {transform:scale(1.1);}
+
+#yesBtn {background:#ff4d6d;color:white;}
+#noBtn {position:absolute;background:white;}
+
+#message,#timer,#speech,#share,#lanterns,#aurora,#tarot {display:none;margin-top:20px;}
+
+#start {position:fixed;width:100%;height:100%;background:#000;display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:10;color:white;}
+</style>
+</head>
+<body>
+<div id="start">
+  <h2>Tap to enter the galaxy portal ✨</h2>
+  <button onclick="begin()">Open Portal 💖</button>
+</div>
+
+<h1>Will you step into our cosmic love? ✨❤️</h1>
+<img src="images/her.jpg" alt="Beloved">
+<p id="text"></p>
+<div>
+  <button id="yesBtn" onclick="yes()">Yes ❤️</button>
+  <button id="noBtn" onmouseover="noMove()">No 😢</button>
+</div>
+<div id="message">✨ You unlocked the galaxy of love! ✨<br>— From Marcus ❤️</div>
+<div id="speech">💌 Our love is written in the stars, glowing brighter than galaxies. ✨❤️</div>
+<div id="timer"></div>
+<div id="share"><button onclick="shareWhatsApp()">Share our cosmic magic ✨❤️</button></div>
+<div id="lanterns"></div>
+<div id="aurora"></div>
+<div id="tarot"></div>
+<audio id="music" loop><source src="audio/memories.mp3" type="audio/mpeg"></audio>
+<script>
+function begin(){document.getElementById("start").style.display="none";document.getElementById("music").play();typeText();auroraEffect();}
+
+const msg="My love, you are my galaxy ✨❤️";let i=0;
+function typeText(){if(i<msg.length){document.getElementById("text").innerHTML+=msg.charAt(i);i++;setTimeout(typeText,60);}}
+
+let attempts=0;
+function noMove(){const btn=document.getElementById("noBtn");attempts++;if(attempts>5){btn.innerHTML="Okay... Yes ❤️✨";btn.onclick=yes;btn.onmouseover=null;return;}btn.style.left=Math.random()*(window.innerWidth-btn.offsetWidth)+"px";btn.style.top=Math.random()*(window.innerHeight-btn.offsetHeight)+"px";}
+
+function yes(){document.getElementById("message").style.display="block";document.getElementById("speech").style.display="block";document.getElementById("timer").style.display="block";document.getElementById("share").style.display="block";lanterns();tarotCards();startTimer();fireworks();}
+
+const startDate=new Date("2025-01-01");
+function startTimer(){setInterval(()=>{const now=new Date();const diff=now-startDate;const d=Math.floor(diff/(1000*60*60*24));const h=Math.floor((diff/(1000*60*60))%24);document.getElementById("timer").innerHTML="✨ Loving you for "+d+" days and "+h+" hours ✨";},1000);}
+
+function fireworks(){for(let i=0;i<60;i++){const el=document.createElement("div");el.innerHTML=["💖","✨","🌙","🌟","🎇"][Math.floor(Math.random()*5)];el.style.position="absolute";el.style.left="50%";el.style.top="50%";document.body.appendChild(el);const x=(Math.random()-0.5)*600;const y=(Math.random()-0.5)*600;el.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${x}px,${y}px)`,opacity:0}],{duration:2000});setTimeout(()=>el.remove(),2000);}}
+
+function lanterns(){const lanterns=document.getElementById("lanterns");lanterns.style.display="block";for(let i=0;i<10;i++){const lan=document.createElement("div");lan.innerHTML="🏮";lan.style.position="absolute";lan.style.left=Math.random()*window.innerWidth+"px";lan.style.top=window.innerHeight+"px";document.body.appendChild(lan);lan.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY(-800px)",opacity:0}],{duration:5000+Math.random()*2000});setTimeout(()=>lan.remove(),7000);}}
+
+function auroraEffect(){const aurora=document.getElementById("aurora");aurora.style.display="block";aurora.innerHTML="🌌";aurora.style.fontSize="100px";aurora.style.position="fixed";aurora.style.top="10%";aurora.style.left="40%";aurora.style.opacity=0.5;setInterval(()=>{aurora.style.opacity=Math.random();},2000);}
+
+function tarotCards(){const tarot=document.getElementById("tarot");tarot.style.display="block";tarot.innerHTML="<button onclick='revealTarot(1)'>🔮 Card 1</button><button onclick='revealTarot(2)'>🔮 Card 2</button><button onclick='revealTarot(3)'>🔮 Card 3</button>";}
+function revealTarot(n){const tarot=document.getElementById("tarot");let msg="";if(n==1)msg="Your love is eternal ✨";if(n==2)msg="Destiny binds us ❤️";if(n==3)msg="Together we shine brighter than galaxies 🌌";tarot.innerHTML=msg;}
+
+function shareWhatsApp(){const text="I stepped into the galaxy of love ✨❤️";window.open("https://wa.me/?text="+encodeURIComponent(text));}
+</script>
+</body>
+</html>
